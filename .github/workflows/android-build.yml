@@ -35,6 +35,15 @@ jobs:
       - name: Run unit tests and assemble debug APK
         run: gradle --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug
 
+      # Posts test counts on the run page. Fails if no tests were run.
+      - name: Report test results
+        if: ${{ !cancelled() }}
+        run: |
+          suites=$(grep -rhoE --include='*.xml' '<testsuite [^>]*' app/build/test-results/testDebugUnitTest)
+          while read -r suite; do
+            echo "::notice title=Test results::$(grep -oE '\b(name|tests|failures|errors|skipped)="[^"]*"' <<< "$suite" | tr '\n' ' ')"
+          done <<< "$suites"
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v6
         with:
@@ -75,3 +84,12 @@ jobs:
           api-level: 34
           arch: x86_64
           script: gradle --no-daemon --stacktrace :app:connectedDebugAndroidTest
+
+      # Posts test counts on the run page. Fails if no tests were run.
+      - name: Report test results
+        if: ${{ !cancelled() }}
+        run: |
+          suites=$(grep -rhoE --include='*.xml' '<testsuite [^>]*' app/build/outputs/androidTest-results/connected)
+          while read -r suite; do
+            echo "::notice title=Test results::$(grep -oE '\b(name|tests|failures|errors|skipped)="[^"]*"' <<< "$suite" | tr '\n' ' ')"
+          done <<< "$suites"
