@@ -1,12 +1,13 @@
 package com.ianwest.rdis
 
-enum class CapabilityStatus {
-    AVAILABLE,
-    REQUIRES_PERMISSION,
-    REQUIRES_SHIZUKU,
-    REQUIRES_ROOT,
-    UNAVAILABLE,
-    NOT_IMPLEMENTED
+enum class CapabilityStatus(val label: String) {
+    AVAILABLE("Available"),
+    AWAITING_DEVICE_CHECK("Built, not yet checked on a real phone"),
+    REQUIRES_PERMISSION("Needs permission"),
+    REQUIRES_SHIZUKU("Needs Shizuku"),
+    REQUIRES_ROOT("Needs root"),
+    UNAVAILABLE("Not available"),
+    NOT_IMPLEMENTED("Planned")
 }
 
 data class DiagnosticCapability(
@@ -20,7 +21,8 @@ data class DiagnosticCapability(
  * Central registry for capability reporting.
  *
  * A capability must not be marked AVAILABLE until its collector has been
- * implemented and verified on a real device.
+ * implemented and verified on a real device. Until then, an implemented
+ * collector is reported as AWAITING_DEVICE_CHECK.
  */
 object CapabilityManager {
 
@@ -34,8 +36,8 @@ object CapabilityManager {
         DiagnosticCapability(
             id = "memory",
             name = "Memory diagnostics",
-            status = CapabilityStatus.NOT_IMPLEMENTED,
-            explanation = "Collector has not yet been implemented."
+            status = CapabilityStatus.AWAITING_DEVICE_CHECK,
+            explanation = "Reads total and available RAM."
         ),
         DiagnosticCapability(
             id = "app_usage",
@@ -52,12 +54,24 @@ object CapabilityManager {
         DiagnosticCapability(
             id = "storage",
             name = "Storage diagnostics",
-            status = CapabilityStatus.NOT_IMPLEMENTED,
-            explanation = "Collector has not yet been implemented."
+            status = CapabilityStatus.AWAITING_DEVICE_CHECK,
+            explanation = "Reads total and free internal storage."
         ),
         DiagnosticCapability(
             id = "battery",
             name = "Battery diagnostics",
+            status = CapabilityStatus.AWAITING_DEVICE_CHECK,
+            explanation = "Reads level, temperature, health and charging state."
+        ),
+        DiagnosticCapability(
+            id = "system",
+            name = "System diagnostics",
+            status = CapabilityStatus.NOT_IMPLEMENTED,
+            explanation = "Collector has not yet been implemented."
+        ),
+        DiagnosticCapability(
+            id = "network",
+            name = "Network diagnostics",
             status = CapabilityStatus.NOT_IMPLEMENTED,
             explanation = "Collector has not yet been implemented."
         )

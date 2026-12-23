@@ -54,18 +54,8 @@ private fun DiagnosticDashboard(
     androidVersion: String,
     securityPatch: String
 ) {
-    val modules = remember {
-        listOf(
-            "Device intelligence" to "Basic device information available",
-            "Memory diagnostics" to "Planned — not implemented",
-            "Application diagnostics" to "Planned — permission model required",
-            "Process diagnostics" to "Restricted by Android; assessment pending",
-            "Storage diagnostics" to "Planned — not implemented",
-            "Battery diagnostics" to "Planned — not implemented",
-            "System diagnostics" to "Planned — not implemented",
-            "Network diagnostics" to "Planned — not implemented"
-        )
-    }
+    val capabilities = remember { CapabilityManager.currentCapabilities() }
+    val readings = rememberReadings()
 
     LazyColumn(
         modifier = Modifier
@@ -113,6 +103,10 @@ private fun DiagnosticDashboard(
             }
         }
 
+        item { MemoryCard(readings) }
+        item { StorageCard(readings) }
+        item { BatteryCard(readings) }
+
         item {
             Text(
                 text = "Diagnostic modules",
@@ -120,14 +114,15 @@ private fun DiagnosticDashboard(
             )
         }
 
-        items(modules) { module ->
+        items(capabilities, key = { it.id }) { capability ->
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(module.first, style = MaterialTheme.typography.titleMedium)
-                    Text(module.second, style = MaterialTheme.typography.bodyMedium)
+                    Text(capability.name, style = MaterialTheme.typography.titleMedium)
+                    Text(capability.status.label, style = MaterialTheme.typography.labelLarge)
+                    Text(capability.explanation, style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
