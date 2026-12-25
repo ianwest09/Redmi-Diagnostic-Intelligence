@@ -195,20 +195,15 @@ private fun ChristmasLunchApp() {
 
                 ChristmasTab.RECIPES -> {
                     item {
-                        TabHeading(title = "Recipes", subtitle = "The menu")
-                    }
-                    item { CourseHeading("ON ARRIVAL") }
-                    items(onArrivalMenu) { entry ->
-                        MenuItemRow(entry = entry)
-                        HorizontalDivider(
-                            color = FaintDivider,
-                            modifier = Modifier.padding(horizontal = 20.dp)
+                        TabHeading(
+                            title = "Recipes",
+                            subtitle = "All 18 recipes · Christmas Grazing Lunch — For 10"
                         )
                     }
-                    item { CourseHeading("FROM THE RUN SHEET") }
-                    items(TodayPlan.tasks) { task ->
+                    item { CourseHeading("THE FULL MENU — 18 RECIPES") }
+                    itemsIndexed(allRecipes) { index, recipe ->
                         Box(modifier = Modifier.padding(horizontal = 20.dp)) {
-                            PlanTaskRow(task = task)
+                            RecipeRow(number = index + 1, recipe = recipe)
                         }
                         HorizontalDivider(
                             color = FaintDivider,
@@ -595,6 +590,54 @@ private fun TabHeading(title: String, subtitle: String) {
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 4.dp)
         )
+    }
+}
+
+@Composable
+private fun RecipeRow(number: Int, recipe: RecipeEntry) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 10.dp),
+        verticalAlignment = Alignment.Top
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(Rust),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "$number",
+                color = androidx.compose.ui.graphics.Color.White,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        Spacer(modifier = Modifier.width(14.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = recipe.title,
+                color = Ink,
+                fontFamily = FontFamily.Serif,
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleSmall
+            )
+            Text(
+                text = recipe.ingredients,
+                color = Muted,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+            if (recipe.note.isNotBlank()) {
+                Text(
+                    text = recipe.note,
+                    color = Muted,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+        }
     }
 }
 
