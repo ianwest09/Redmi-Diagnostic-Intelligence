@@ -3,7 +3,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="Redmi Diagnostic"
+        android:label="Christmas Lunch"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
