@@ -1,12 +1,22 @@
 # Redmi-Diagnostic-Intelligence
 Android diagnostic and system intelligence application for Redmi devices
 
-## Today plan
+## Christmas Lunch app
 
-The dashboard includes a **Today** section with the Christmas lunch tasks
-that were missed yesterday, moved to today and sequenced as make-ahead
-items (coconut rice pudding, tomato/roast-pepper/basil relish) followed by
-just-before-lunch items (cinnamon pears, tahini ranch dressing). Timings
-and methods are updated for an air fryer where that helps — peppers at
-200°C for 10–12 minutes, pears at 180°C until very soft — and each task
-can be ticked off in the list. See `TodayPlan.kt`.
+This repository also builds the standalone **Christmas Lunch** app
+(package `za.co.portalfred.christmaslunch.debug`) — a separate app from
+Redmi Diagnostic, recreated to match the last-night version:
+
+- Home: Port Alfred · guest count stepper · "10 at the table · 87% priced",
+  alcohol-free grazing table hero, stats (18 recipes · 46 shopping items ·
+  R1,896.84 estimated cost), and The Menu (On arrival: lemon–herb white
+  bean dip, rosemary roasted almonds & pumpkin seeds)
+- Tabs: Home · Run sheet · Cook mode · Recipes · Shopping
+- Run sheet: last night's list — tomato/roast-pepper/basil relish (40 min),
+  tahini ranch dressing (10 min), coconut rice pudding (30 min), and baked
+  pears with cinnamon (35 min, oven)
+
+See `MainActivity.kt` (Christmas Lunch UI) and `TodayPlan.kt` (run-sheet
+tasks). The diagnostic collectors (`DiagnosticEngine.kt`,
+`CapabilityManager.kt`) remain in the codebase but are not shown in the
+Christmas Lunch app.
