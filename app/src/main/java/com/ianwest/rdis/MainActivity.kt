@@ -250,7 +250,7 @@ private fun PlanTaskRow(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "${task.durationMinutes} min",
+                    text = task.durationLabel ?: "${task.durationMinutes} min",
                     color = androidx.compose.ui.graphics.Color.White,
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold
