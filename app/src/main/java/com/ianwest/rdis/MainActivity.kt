@@ -1,5 +1,8 @@
 package com.ianwest.rdis
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -25,6 +28,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -85,10 +89,8 @@ private val onArrivalMenu = listOf(
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        // The header is dark brown running behind the status bar, so
-        // request light (white) system bar icons.
-        val darkBars = SystemBarStyle.dark(Color.TRANSPARENT, Color.TRANSPARENT)
-        enableEdgeToEdge(statusBarStyle = darkBars, navigationBarStyle = darkBars)
+        val lightBars = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = lightBars, navigationBarStyle = lightBars)
         super.onCreate(savedInstanceState)
 
         setContent {
@@ -113,13 +115,13 @@ private fun ChristmasLunchApp() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(BrownDark)
+            .background(Cream)
     ) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Cream)
                 .safeDrawingPadding()
+                .background(Cream)
         ) {
             item {
                 ChristmasHeader(
@@ -128,8 +130,11 @@ private fun ChristmasLunchApp() {
                     selectedTab = selectedTab,
                     onTabSelected = { selectedTab = it },
                     onCopySummary = {
-                        clipboard.setText(
-                            AnnotatedString(
+                        val clipboardManager =
+                            context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        clipboardManager.setPrimaryClip(
+                            ClipData.newPlainText(
+                                "Christmas Lunch summary",
                                 "Christmas Lunch — Port Alfred · $guests at the table · alcohol-free grazing table"
                             )
                         )
