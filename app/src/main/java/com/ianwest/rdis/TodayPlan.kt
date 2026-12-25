@@ -9,14 +9,9 @@ package com.ianwest.rdis
  * pears); the coconut rice pudding still needs a stovetop because it
  * simmers in liquid.
  *
- * The coconut ice-cream is also still to do today. Its preparation is
- * done — the condensed coconut mixture is finished and the coconut milk
- * is chilled — so only assembling it and freezing it remain.
- *
  * Order matters, not just the list: the make-ahead items (pudding,
- * relish, ice-cream to freeze) are done in the morning so they can
- * cool/rest/freeze, and the fresh items (pears, tahini dressing) are
- * done just before lunch.
+ * relish) are done in the morning so they can cool/rest, and the fresh
+ * items (pears, tahini dressing) are done just before lunch.
  */
 
 enum class PlanPhase(val heading: String, val caption: String) {
@@ -35,12 +30,6 @@ data class PlanTask(
     val title: String,
     /** Updated duration in minutes, badge shown in the list. */
     val durationMinutes: Int,
-    /**
-     * Badge text override for tasks whose elapsed time matters more than
-     * the hands-on minutes (the ice-cream, which mostly waits in the
-     * freezer). Falls back to "<durationMinutes> min" when null.
-     */
-    val durationLabel: String? = null,
     /** Duration on yesterday's list, kept for reference in the detail line. */
     val previousDurationMinutes: Int? = null,
     val category: String,
@@ -69,18 +58,6 @@ object TodayPlan {
             detail = "Peppers: 200°C, 10–12 min skin-side up until blistered; " +
                 "steam covered 10 min, then peel and chop. Fresh tomato as planned, " +
                 "basil torn in last. Rest chilled.",
-            phase = PlanPhase.MORNING_MAKE_AHEAD
-        ),
-        PlanTask(
-            id = "coconut_ice_cream",
-            title = "Make coconut ice-cream (condensed coconut done, coconut milk chilled — not done yet)",
-            durationMinutes = 15,
-            durationLabel = "4+ hr",
-            category = "FREEZER · ASSEMBLE + FREEZE",
-            detail = "Still to do: assemble the ice-cream from the prepared condensed coconut " +
-                "and the chilled coconut milk, then freeze until firm — at least 4–6 hours " +
-                "to freeze (churn first if using a machine). Preparation is done; only " +
-                "assembly and freezing remain.",
             phase = PlanPhase.MORNING_MAKE_AHEAD
         ),
         PlanTask(
