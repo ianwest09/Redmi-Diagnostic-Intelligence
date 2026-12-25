@@ -23,20 +23,15 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
@@ -68,8 +63,6 @@ private fun DiagnosticDashboard(
     androidVersion: String,
     securityPatch: String
 ) {
-    var completedTaskIds by remember { mutableStateOf<Set<String>>(emptySet()) }
-
     val modules = remember {
         listOf(
             "Device intelligence" to "Basic device information available",
@@ -130,13 +123,7 @@ private fun DiagnosticDashboard(
         }
 
         item {
-            TodayPlanCard(
-                completedTaskIds = completedTaskIds,
-                onToggleTask = { taskId, done ->
-                    completedTaskIds =
-                        if (done) completedTaskIds + taskId else completedTaskIds - taskId
-                }
-            )
+            TodayPlanCard()
         }
 
         item {
@@ -169,51 +156,18 @@ private fun DiagnosticDashboard(
 }
 
 @Composable
-private fun TodayPlanCard(
-    completedTaskIds: Set<String>,
-    onToggleTask: (String, Boolean) -> Unit
-) {
-    val doneCount = TodayPlan.tasks.count { it.id in completedTaskIds }
-
+private fun TodayPlanCard() {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = "Today",
                 style = MaterialTheme.typography.titleLarge
             )
-            Text(
-                text = "Christmas lunch — tasks moved from yesterday",
-                style = MaterialTheme.typography.bodyMedium
-            )
-            Text(
-                text = "$doneCount of ${TodayPlan.tasks.size} done · Air fryer timings applied",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
 
-            PlanPhase.entries.forEach { phase ->
-                val phaseTasks = TodayPlan.tasksFor(phase)
-
-                Text(
-                    text = phase.heading,
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(top = 12.dp, bottom = 2.dp)
-                )
-                Text(
-                    text = phase.caption,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                phaseTasks.forEachIndexed { index, task ->
-                    PlanTaskRow(
-                        task = task,
-                        checked = task.id in completedTaskIds,
-                        onToggle = { done -> onToggleTask(task.id, done) }
-                    )
-                    if (index < phaseTasks.lastIndex) {
-                        HorizontalDivider()
-                    }
+            TodayPlan.tasks.forEachIndexed { index, task ->
+                PlanTaskRow(task = task)
+                if (index < TodayPlan.tasks.lastIndex) {
+                    HorizontalDivider()
                 }
             }
         }
@@ -221,18 +175,7 @@ private fun TodayPlanCard(
 }
 
 @Composable
-private fun PlanTaskRow(
-    task: PlanTask,
-    checked: Boolean,
-    onToggle: (Boolean) -> Unit
-) {
-    val detailText =
-        if (task.previousDurationMinutes != null) {
-            "${task.detail} Was ${task.previousDurationMinutes} min yesterday."
-        } else {
-            task.detail
-        }
-
+private fun PlanTaskRow(task: PlanTask) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -261,17 +204,7 @@ private fun PlanTaskRow(
                 text = task.title,
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = if (checked) {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                },
-                textDecoration = if (checked) TextDecoration.LineThrough else TextDecoration.None
-            )
-            Checkbox(
-                checked = checked,
-                onCheckedChange = onToggle
+                fontWeight = FontWeight.Bold
             )
         }
         Text(
@@ -280,12 +213,6 @@ private fun PlanTaskRow(
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 6.dp)
-        )
-        Text(
-            text = detailText,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 4.dp)
         )
     }
 }
