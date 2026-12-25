@@ -43,9 +43,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -109,7 +108,7 @@ class MainActivity : ComponentActivity() {
 private fun ChristmasLunchApp() {
     var guests by remember { mutableIntStateOf(10) }
     var selectedTab by remember { mutableStateOf(ChristmasTab.HOME) }
-    val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
 
     Column(
         modifier = Modifier
