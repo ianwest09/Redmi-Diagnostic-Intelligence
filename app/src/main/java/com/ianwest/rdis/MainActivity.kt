@@ -639,6 +639,14 @@ private fun PlanTaskRow(task: PlanTask) {
             color = Muted,
             modifier = Modifier.padding(top = 6.dp)
         )
+        if (task.detail.isNotBlank()) {
+            Text(
+                text = task.detail,
+                style = MaterialTheme.typography.bodySmall,
+                color = Muted,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
     }
 }
 
@@ -678,6 +686,14 @@ private fun CookStepRow(step: Int, task: PlanTask) {
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 4.dp)
             )
+            if (task.detail.isNotBlank()) {
+                Text(
+                    text = task.detail,
+                    color = Muted,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
         }
     }
 }

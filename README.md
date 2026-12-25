@@ -12,9 +12,12 @@ Redmi Diagnostic, recreated to match the last-night version:
   R1,896.84 estimated cost), and The Menu (On arrival: lemon–herb white
   bean dip, rosemary roasted almonds & pumpkin seeds)
 - Tabs: Home · Run sheet · Cook mode · Recipes · Shopping
-- Run sheet: last night's list — tomato/roast-pepper/basil relish (40 min),
-  tahini ranch dressing (10 min), coconut rice pudding (30 min), and baked
-  pears with cinnamon (35 min, oven)
+- Run sheet: last night's restored list, with air-fryer methods added —
+  tomato/roast-pepper/basil relish (25 min; peppers in the air fryer at
+  200°C for 10–12 min, then steamed), tahini ranch dressing (10 min,
+  counter, keep chilled), coconut rice pudding (30 min, stovetop), and
+  baked pears with cinnamon (20 min in the air fryer at 180°C instead
+  of the oven)
 
 See `MainActivity.kt` (Christmas Lunch UI) and `TodayPlan.kt` (run-sheet
 tasks). The diagnostic collectors (`DiagnosticEngine.kt`,
