@@ -42,38 +42,3 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
-
-  # TEMPORARY (removed once the v0.2.0 Release asset is restored): publish
-  # the just-built APK as a GitHub Release asset so it has a direct
-  # browser download link, instead of only an Actions artifact.
-  release-apk:
-    name: Publish debug APK to Release
-    needs: build
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Download debug APK artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: Redmi-Diagnostic-debug
-          path: release-apk
-
-      - name: Publish APK to GitHub Release v0.2.0
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          APK="$(find release-apk -name 'app-debug.apk' | head -n 1)"
-          ASSET="Redmi-Diagnostic-0.2.0-debug.apk"
-          cp "$APK" "$ASSET"
-          if gh release view v0.2.0 >/dev/null 2>&1; then
-            gh release upload v0.2.0 "$ASSET" --clobber
-          else
-            gh release create v0.2.0 "$ASSET" \
-              --target "$GITHUB_SHA" \
-              --title "Redmi Diagnostic 0.2.0 (debug)" \
-              --prerelease \
-              --notes "Debug build of Redmi Diagnostic Intelligence 0.2.0, including the Today plan (Christmas lunch tasks moved from yesterday, with air fryer timings). Install the APK to test the Today section."
-          fi
