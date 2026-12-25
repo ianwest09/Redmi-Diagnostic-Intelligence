@@ -197,10 +197,10 @@ private fun ChristmasLunchApp() {
                     item {
                         TabHeading(
                             title = "Recipes",
-                            subtitle = "All 18 recipes · Christmas Grazing Lunch — For 10"
+                            subtitle = "All 17 recipes · Christmas Grazing Lunch — For 10"
                         )
                     }
-                    item { CourseHeading("THE FULL MENU — 18 RECIPES") }
+                    item { CourseHeading("THE FULL MENU — 17 RECIPES") }
                     itemsIndexed(allRecipes) { index, recipe ->
                         Box(modifier = Modifier.padding(horizontal = 20.dp)) {
                             RecipeRow(number = index + 1, recipe = recipe)
@@ -478,7 +478,7 @@ private fun StatsRow() {
             .background(CreamDark)
             .padding(vertical = 18.dp)
     ) {
-        StatItem(value = "18", label = "RECIPES", modifier = Modifier.weight(1f))
+        StatItem(value = "17", label = "RECIPES", modifier = Modifier.weight(1f))
         StatItem(value = "46", label = "SHOPPING ITEMS", modifier = Modifier.weight(1f))
         StatItem(
             value = "R1,896.84",

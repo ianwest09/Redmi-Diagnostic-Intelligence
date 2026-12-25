@@ -8,16 +8,16 @@ This repository also builds the standalone **Christmas Lunch** app
 Redmi Diagnostic, recreated to match the last-night version:
 
 - Home: Port Alfred · guest count stepper · "10 at the table · 87% priced",
-  alcohol-free grazing table hero, stats (18 recipes · 46 shopping items ·
+  alcohol-free grazing table hero, stats (17 recipes · 46 shopping items ·
   R1,896.84 estimated cost), and The Menu (On arrival: lemon–herb white
   bean dip, rosemary roasted almonds & pumpkin seeds)
 - Tabs: Home · Run sheet · Cook mode · Recipes · Shopping
-- Recipes: the full menu — all 18 dishes from "Christmas Grazing Lunch —
+- Recipes: the full menu — all 17 dishes from "Christmas Grazing Lunch —
   For 10" (lemon–herb white bean dip, rosemary roasted almonds & pumpkin
   seeds, chilled fennel/cucumber/avocado salad, roast chicken, lemon &
   parsley gravy, roast baby potatoes, brown rice & lentil pilaf,
   cauliflower purée, roasted green beans/carrots/courgettes, mushroom
-  "stuffing" bake, tomato/pepper/basil relish, slow-poached tongue,
+  "stuffing" bake, tomato/pepper/basil relish,
   parsley salsa, smoked gammon, ice-cream bombe, cinnamon pears,
   coconut rice pudding, and Christmas pudding), each with its
   ingredients and notes — see `ChristmasRecipes.kt`

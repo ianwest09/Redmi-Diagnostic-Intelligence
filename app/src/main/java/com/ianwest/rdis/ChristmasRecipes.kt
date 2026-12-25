@@ -1,9 +1,10 @@
 package com.ianwest.rdis
 
 /**
- * The full Christmas Grazing Lunch menu for 10 — all 18 dishes from
+ * The full Christmas Grazing Lunch menu for 10 — 17 dishes from
  * the "Christmas Grazing Lunch — For 10" presentation, in slide
- * order, with their ingredients and notes.
+ * order, with their ingredients and notes. One dish has been
+ * removed at the host's request.
  *
  * Two entries (relish and pears) also carry the air-fryer method
  * added to today's run sheet.
@@ -70,11 +71,6 @@ val allRecipes: List<RecipeEntry> = listOf(
         title = "Fresh tomato, roast pepper & basil relish",
         ingredients = "Tomatoes (600 g), red peppers (3), basil (1 bunch); olive oil, black pepper",
         note = "Sugar-free, vinegar-free. Air fryer: peppers at 200°C for 10–12 min, steam 10 min, peel and chop (see Run sheet)"
-    ),
-    RecipeEntry(
-        title = "Slow-poached beef/ox tongue",
-        ingredients = "Beef/ox tongue (~1.5 kg), bay leaves, peppercorns, onion, celery",
-        note = "Simmered ~4 hours, sliced paper-thin. Separate platter with own utensils — for 3 guests"
     ),
     RecipeEntry(
         title = "Parsley, lemon & olive oil salsa",
