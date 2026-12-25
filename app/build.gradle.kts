@@ -9,11 +9,14 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.ianwest.rdis"
+        // The Christmas Lunch app is a separate app from Redmi Diagnostic
+        // (package za.co.portalfred.christmaslunch.debug, as in the
+        // original debug build). The Kotlin namespace stays com.ianwest.rdis.
+        applicationId = "za.co.portalfred.christmaslunch.debug"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.2.2"
+        versionCode = 5
+        versionName = "0.3.0"
     }
 
     compileOptions {
